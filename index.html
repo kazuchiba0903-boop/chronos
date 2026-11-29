@@ -19,6 +19,10 @@
 .date{font-size:8cqw;line-height:1.15;margin-top:1dvh;font-variant-numeric:tabular-nums}
 @media(orientation:portrait){.seconds{font-size:19cqw}.date{font-size:9cqw;margin-top:1dvh}main>svg{width:min(98vw,65dvh);max-height:none;flex:0 1 auto;min-height:0;min-width:0;aspect-ratio:1;object-fit:contain}.digital{flex-shrink:0}}
 @media(orientation:landscape) and (max-height:450px){.seconds{font-size:min(16cqw,21dvh)}.date{font-size:min(8cqw,11dvh)}}
+/* v5: secondary and primary digital text at 60% of v4. */
+.seconds{font-size:9cqw}.date{font-size:4.8cqw}
+@media(orientation:portrait){.seconds{font-size:11.4cqw}.date{font-size:5.4cqw}}
+@media(orientation:landscape) and (max-height:450px){.seconds{font-size:min(9.6cqw,12.6dvh)}.date{font-size:min(4.8cqw,6.6dvh)}}
 </style>
 </head>
 <body>
@@ -81,7 +85,7 @@ function tick(){
   requestAnimationFrame(tick);
 }
 tick();
-function fitTime(){const el=$('time');el.style.fontSize='';const available=el.clientWidth; if(!available)return;const range=document.createRange();range.selectNodeContents(el);const width=range.getBoundingClientRect().width;const size=parseFloat(getComputedStyle(el).fontSize);if(width>0)el.style.fontSize=(size*Math.min(1.15,available/width*.98))+'px';} fitTime();window.addEventListener('resize',fitTime);
+function fitTime(){const el=$('time');el.style.fontSize='';const available=el.clientWidth; if(!available)return;const range=document.createRange();range.selectNodeContents(el);const width=range.getBoundingClientRect().width;const size=parseFloat(getComputedStyle(el).fontSize);if(width>0)el.style.fontSize=(0.6*size*Math.min(1.15,available/width*.98))+'px';} fitTime();window.addEventListener('resize',fitTime);
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol === 'https:') {
