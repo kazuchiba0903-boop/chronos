@@ -1,5 +1,197 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-title" content="CHRONOS"><title>CHRONOS</title><style>*{box-sizing:border-box}body{margin:0;background:#101216;color:#f1f3f5;font-family:system-ui,sans-serif;--accent:#d3b47b;min-height:100dvh;display:flex;flex-direction:column}header,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 5vw;color:#8b929e;font-size:12px;letter-spacing:.18em}button{background:transparent;color:inherit;border:1px solid #41454e;border-radius:8px;padding:9px 13px;cursor:pointer;font:inherit}main{flex:1;display:flex;align-items:center;justify-content:center;gap:5vw;padding:2vw 4vw}svg{width:min(43vw,66vh);height:auto;flex-shrink:0;filter:drop-shadow(0 12px 35px #0005)}.digital{text-align:center;min-width:0}.time{font-size:clamp(48px,10vw,180px);font-weight:300;letter-spacing:-.075em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}.seconds{font-size:clamp(24px,4vw,70px);color:var(--accent);font-weight:300;font-variant-numeric:tabular-nums}.date{font-size:clamp(14px,2vw,25px);color:#9ba2ac;letter-spacing:.12em;margin-top:20px}.zone{font-size:11px;color:var(--accent);letter-spacing:.25em;margin-bottom:20px}body[data-theme=ice]{--accent:#6ddde8}body[data-theme=mono]{--accent:#e4e8ed}footer select{background:#171a20;color:#b8bec8;border:1px solid #41454e;padding:8px;border-radius:6px}@media(max-width:700px) and (orientation:portrait){main{flex-direction:column;gap:4vh}svg{width:min(85vw,45vh)}.time{font-size:22vw}.seconds{font-size:8vw}header,footer{padding:16px 5vw}}@media(max-height:440px) and (orientation:landscape){header,footer{padding:8px 4vw}main{padding:0}svg{width:64vh}.date{margin-top:6px}.zone{margin-bottom:6px}} 
-body{min-height:100vh;min-height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-@media(orientation:portrait){header,footer{padding:10px 5vw;flex-shrink:0}main{flex-direction:column;justify-content:center;gap:clamp(10px,2.5dvh,26px);padding:6px 4vw;min-height:0}svg{width:min(91vw,46dvh);max-width:520px}.digital{width:100%}.time{font-size:clamp(54px,25vw,190px);line-height:1.02;letter-spacing:-.065em}.seconds{font-size:clamp(26px,9vw,65px);line-height:1.1;margin-top:3px}.zone{margin-bottom:8px;font-size:10px}.date{margin-top:12px;font-size:clamp(12px,3.8vw,24px);letter-spacing:.05em}footer{font-size:9px;letter-spacing:.10em}footer select{font-size:12px}header button{font-size:12px}}
-@media(orientation:portrait) and (max-height:620px){svg{width:min(85vw,40dvh)}main{gap:8px}.time{font-size:clamp(48px,21vw,115px)}.date{margin-top:6px}.zone{margin-bottom:3px}header,footer{padding-block:6px}}
-</style><body><header><span>◉ &nbsp; CHRONOS / 01</span><button id="full">全画面</button></header><main><svg viewBox="0 0 400 400" aria-label="アナログ時計"><circle cx="200" cy="200" r="193" fill="#15181e" stroke="#353a44" stroke-width="1"/><circle cx="200" cy="200" r="181" fill="none" stroke="#272c35"/><g id="ticks"></g><g fill="#e7e9ed" font-size="26" font-weight="300" text-anchor="middle" dominant-baseline="middle"><text x="200" y="65">12</text><text x="335" y="200">3</text><text x="200" y="335">6</text><text x="65" y="200">9</text></g><text x="200" y="125" fill="#777f8b" font-size="10" letter-spacing="4" text-anchor="middle">CHRONOS</text><g stroke-linecap="round"><line id="hour" x1="200" y1="215" x2="200" y2="110" stroke="#f0f2f6" stroke-width="9"/><line id="minute" x1="200" y1="219" x2="200" y2="59" stroke="#f0f2f6" stroke-width="5"/><line id="second" x1="200" y1="229" x2="200" y2="43" stroke="var(--accent)" stroke-width="2"/></g><circle cx="200" cy="200" r="6" fill="var(--accent)"/></svg><section class="digital"><div class="zone" id="zone">LOCAL TIME</div><div class="time" id="time">00:00</div><div class="seconds" id="sec">00</div><div class="date" id="date"></div></section></main><footer><span>PRECISION / LOCAL TIME</span><select id="theme" aria-label="テーマ"><option value="gold">Gold</option><option value="ice">Ice blue</option><option value="mono">Monochrome</option></select></footer><script>const $=id=>document.getElementById(id);for(let i=0;i<60;i++){let l=document.createElementNS('http://www.w3.org/2000/svg','line');for(let [k,v] of Object.entries({x1:200,y1:i%5===0?20:24,x2:200,y2:i%5===0?36:30,stroke:i%5===0?'#b9bec7':'#555d69','stroke-width':i%5===0?2:1,transform:`rotate(${i*6} 200 200)`}))l.setAttribute(k,v);$('ticks').append(l)}const pad=n=>String(n).padStart(2,'0');function tick(){let d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()+m/60;$('time').textContent=pad(d.getHours())+':'+pad(d.getMinutes());$('sec').textContent=pad(d.getSeconds());$('date').textContent=d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});for(let [id,a] of [['hour',h*30],['minute',m*6],['second',s*6]])$(id).setAttribute('transform',`rotate(${a} 200 200)`);requestAnimationFrame(tick)}tick();$('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_',' ').toUpperCase();$('theme').onchange=e=>{document.body.dataset.theme=e.target.value;try{localStorage.setItem('chronos-theme',e.target.value)}catch{}};try{$('theme').value=localStorage.getItem('chronos-theme')||'gold';document.body.dataset.theme=$('theme').value}catch{}$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('iPhoneではSafariの共有メニューから「ホーム画面に追加」すると、ブラウザの操作バーを省いた表示で起動できます。')}};document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'全画面解除':'全画面');</script><script>if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(console.warn);</script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CHRONOS">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<title>CHRONOS</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#d3b47b}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+  background:#101216;
+  color:#f1f3f5;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  display:flex;
+  flex-direction:column;
+}
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5vw;
+  padding:20px 4vw 12px;
+}
+svg{
+  width:min(43vw,66vh);
+  height:auto;
+  flex-shrink:0;
+  filter:drop-shadow(0 12px 35px #0005);
+}
+.digital{
+  text-align:center;
+  min-width:0;
+}
+.time{
+  font-size:clamp(48px,10vw,180px);
+  font-weight:300;
+  letter-spacing:-.075em;
+  line-height:1.05;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.seconds{
+  font-size:clamp(24px,4vw,70px);
+  color:var(--accent);
+  font-weight:300;
+  font-variant-numeric:tabular-nums;
+  line-height:1.1;
+}
+.date{
+  font-size:clamp(14px,2vw,24px);
+  color:#9ba2ac;
+  letter-spacing:.06em;
+  margin-top:16px;
+  white-space:nowrap;
+}
+footer{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:10px 5vw 18px;
+}
+select{
+  background:#171a20;
+  color:#b8bec8;
+  border:1px solid #41454e;
+  padding:10px 14px;
+  border-radius:8px;
+  font:inherit;
+}
+body[data-theme="ice"]{--accent:#6ddde8}
+body[data-theme="mono"]{--accent:#e4e8ed}
+@media (orientation:portrait){
+  main{
+    flex-direction:column;
+    justify-content:center;
+    gap:clamp(10px,2.5dvh,26px);
+    padding:10px 4vw 6px;
+    min-height:0;
+  }
+  svg{width:min(91vw,46dvh);max-width:520px}
+  .digital{width:100%}
+  .time{font-size:clamp(54px,25vw,190px);line-height:1.02;letter-spacing:-.065em}
+  .seconds{font-size:clamp(26px,9vw,65px);margin-top:3px}
+  .date{margin-top:12px;font-size:clamp(12px,4.2vw,24px)}
+  footer{padding:6px 5vw 14px}
+}
+@media (orientation:portrait) and (max-height:620px){
+  svg{width:min(85vw,40dvh)}
+  main{gap:8px}
+  .time{font-size:clamp(48px,21vw,115px)}
+  .date{margin-top:6px}
+}
+@media (max-height:440px) and (orientation:landscape){
+  main{padding:0 4vw}
+  svg{width:64vh}
+  .date{margin-top:6px}
+  footer{padding:6px 5vw 8px}
+}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 400 400" aria-label="アナログ時計">
+    <circle cx="200" cy="200" r="193" fill="#15181e" stroke="#353a44" stroke-width="1"/>
+    <circle cx="200" cy="200" r="181" fill="none" stroke="#272c35"/>
+    <g id="ticks"></g>
+    <g fill="#e7e9ed" font-size="26" font-weight="300" text-anchor="middle" dominant-baseline="middle">
+      <text x="200" y="65">12</text>
+      <text x="335" y="200">3</text>
+      <text x="200" y="335">6</text>
+      <text x="65" y="200">9</text>
+    </g>
+    <g stroke-linecap="round">
+      <line id="hour" x1="200" y1="215" x2="200" y2="110" stroke="#f0f2f6" stroke-width="9"/>
+      <line id="minute" x1="200" y1="219" x2="200" y2="59" stroke="#f0f2f6" stroke-width="5"/>
+      <line id="second" x1="200" y1="229" x2="200" y2="43" stroke="var(--accent)" stroke-width="2"/>
+    </g>
+    <circle cx="200" cy="200" r="6" fill="var(--accent)"/>
+  </svg>
+
+  <section class="digital" aria-label="デジタル時計">
+    <div class="time" id="time">00:00</div>
+    <div class="seconds" id="sec">00</div>
+    <div class="date" id="date"></div>
+  </section>
+</main>
+
+<footer>
+  <select id="theme" aria-label="テーマ">
+    <option value="gold">Gold</option>
+    <option value="ice">Ice blue</option>
+    <option value="mono">Monochrome</option>
+  </select>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<60;i++){
+  const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  for(const [k,v] of Object.entries({
+    x1:200,
+    y1:i%5===0?20:24,
+    x2:200,
+    y2:i%5===0?36:30,
+    stroke:i%5===0?'#b9bec7':'#555d69',
+    'stroke-width':i%5===0?2:1,
+    transform:`rotate(${i*6} 200 200)`
+  })) l.setAttribute(k,v);
+  $('ticks').append(l);
+}
+const pad=n=>String(n).padStart(2,'0');
+const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function tick(){
+  const d=new Date();
+  const s=d.getSeconds()+d.getMilliseconds()/1000;
+  const m=d.getMinutes()+s/60;
+  const h=d.getHours()+m/60;
+  $('time').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  $('sec').textContent=pad(d.getSeconds());
+  $('date').textContent=`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${weekdays[d.getDay()]}`;
+  for(const [id,a] of [['hour',h*30],['minute',m*6],['second',s*6]]){
+    $(id).setAttribute('transform',`rotate(${a} 200 200)`);
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+$('theme').onchange=e=>{
+  document.body.dataset.theme=e.target.value;
+  try{localStorage.setItem('chronos-theme',e.target.value)}catch{}
+};
+try{
+  $('theme').value=localStorage.getItem('chronos-theme')||'gold';
+  document.body.dataset.theme=$('theme').value;
+}catch{}
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(console.warn);
+}
+</script>
+</body>
+</html>
