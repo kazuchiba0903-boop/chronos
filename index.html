@@ -12,105 +12,7 @@
 <link rel="icon" href="./icon-192.png">
 <title>CHRONOS</title>
 <style>
-*{box-sizing:border-box}
-:root{--accent:#d3b47b}
-body{
-  margin:0;
-  min-height:100vh;
-  min-height:100dvh;
-  padding-top:env(safe-area-inset-top);
-  padding-bottom:env(safe-area-inset-bottom);
-  padding-left:env(safe-area-inset-left);
-  padding-right:env(safe-area-inset-right);
-  background:#101216;
-  color:#f1f3f5;
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  display:flex;
-  flex-direction:column;
-}
-main{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:5vw;
-  padding:20px 4vw 12px;
-}
-svg{
-  width:min(43vw,66vh);
-  height:auto;
-  flex-shrink:0;
-  filter:drop-shadow(0 12px 35px #0005);
-}
-.digital{
-  text-align:center;
-  min-width:0;
-}
-.time{
-  font-size:clamp(48px,10vw,180px);
-  font-weight:300;
-  letter-spacing:-.075em;
-  line-height:1.05;
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-}
-.seconds{
-  font-size:clamp(24px,4vw,70px);
-  color:var(--accent);
-  font-weight:300;
-  font-variant-numeric:tabular-nums;
-  line-height:1.1;
-}
-.date{
-  font-size:clamp(14px,2vw,24px);
-  color:#9ba2ac;
-  letter-spacing:.06em;
-  margin-top:16px;
-  white-space:nowrap;
-}
-footer{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:10px 5vw 18px;
-}
-select{
-  background:#171a20;
-  color:#b8bec8;
-  border:1px solid #41454e;
-  padding:10px 14px;
-  border-radius:8px;
-  font:inherit;
-}
-body[data-theme="ice"]{--accent:#6ddde8}
-body[data-theme="mono"]{--accent:#e4e8ed}
-@media (orientation:portrait){
-  main{
-    flex-direction:column;
-    justify-content:center;
-    gap:clamp(10px,2.5dvh,26px);
-    padding:10px 4vw 6px;
-    min-height:0;
-  }
-  svg{width:min(91vw,46dvh);max-width:520px}
-  .digital{width:100%}
-  .time{font-size:clamp(54px,25vw,190px);line-height:1.02;letter-spacing:-.065em}
-  .seconds{font-size:clamp(26px,9vw,65px);margin-top:3px}
-  .date{margin-top:12px;font-size:clamp(12px,4.2vw,24px)}
-  footer{padding:6px 5vw 14px}
-}
-@media (orientation:portrait) and (max-height:620px){
-  svg{width:min(85vw,40dvh)}
-  main{gap:8px}
-  .time{font-size:clamp(48px,21vw,115px)}
-  .date{margin-top:6px}
-}
-@media (max-height:440px) and (orientation:landscape){
-  main{padding:0 4vw}
-  svg{width:64vh}
-  .date{margin-top:6px}
-  footer{padding:6px 5vw 8px}
-}
+*{box-sizing:border-box} :root{--accent:#d3b47b;color-scheme:dark} html{background:#101216} body{margin:0;background:#101216;color:#f1f3f5;font-family:system-ui,-apple-system,sans-serif;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden} main{height:100%;width:100%;display:flex;align-items:center;justify-content:center;gap:1vw;padding:0 1vw;min-height:0} svg{display:block;width:min(48vw,96dvh);height:auto;max-height:100%;flex-shrink:0} .digital{flex:1;min-width:0;text-align:center;container-type:inline-size} .time{font-size:24cqw;font-weight:300;letter-spacing:-.065em;line-height:1.03;font-variant-numeric:tabular-nums;white-space:nowrap} .seconds{font-size:10cqw;color:var(--accent);font-weight:300;font-variant-numeric:tabular-nums;line-height:1.05} .date{font-size:5cqw;color:#9ba2ac;letter-spacing:.05em;margin-top:1.5dvh;white-space:nowrap} @media(orientation:portrait){main{flex-direction:column;gap:1dvh;justify-content:center;padding:0 1vw} svg{width:min(98vw,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 45vw - 2dvh));max-height:65%} .digital{flex:0 0 auto;width:100%} .time{font-size:33cqw;letter-spacing:-.065em} .seconds{font-size:12cqw} .date{font-size:5.5cqw;margin-top:1.5dvh}} @media(orientation:landscape) and (max-height:450px){.time{font-size:min(30cqw,46dvh)} .seconds{font-size:min(11cqw,16dvh)} .date{font-size:min(5cqw,8dvh)}}
 </style>
 </head>
 <body>
@@ -140,13 +42,7 @@ body[data-theme="mono"]{--accent:#e4e8ed}
   </section>
 </main>
 
-<footer>
-  <select id="theme" aria-label="テーマ">
-    <option value="gold">Gold</option>
-    <option value="ice">Ice blue</option>
-    <option value="mono">Monochrome</option>
-  </select>
-</footer>
+
 
 <script>
 const $=id=>document.getElementById(id);
@@ -179,14 +75,7 @@ function tick(){
   requestAnimationFrame(tick);
 }
 tick();
-$('theme').onchange=e=>{
-  document.body.dataset.theme=e.target.value;
-  try{localStorage.setItem('chronos-theme',e.target.value)}catch{}
-};
-try{
-  $('theme').value=localStorage.getItem('chronos-theme')||'gold';
-  document.body.dataset.theme=$('theme').value;
-}catch{}
+function fitTime(){const el=$('time');el.style.fontSize='';const available=el.clientWidth; if(!available)return;const range=document.createRange();range.selectNodeContents(el);const width=range.getBoundingClientRect().width;const size=parseFloat(getComputedStyle(el).fontSize);if(width>0)el.style.fontSize=(size*Math.min(1.15,available/width*.98))+'px';} fitTime();window.addEventListener('resize',fitTime);
 </script>
 <script>
 if('serviceWorker' in navigator && location.protocol === 'https:') {
